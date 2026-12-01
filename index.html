@@ -126,7 +126,8 @@ p{max-width:72ch}
    4. LAYOUT
 ============================================================ */
 .container{width:min(var(--container),100% - 2.5rem);margin-inline:auto}
-section{position:relative;padding:clamp(4.5rem,9vw,7.5rem) 0}
+section{position:relative;padding:clamp(4.5rem,9vw,7.5rem) 0;scroll-margin-top:calc(var(--nav-h) + 1rem)}
+#hero{scroll-margin-top:0}
 .grid{display:grid;gap:1.25rem}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .reveal.in{opacity:1;transform:none}
@@ -144,7 +145,7 @@ section{position:relative;padding:clamp(4.5rem,9vw,7.5rem) 0}
 .nav{position:fixed;top:0;inset-inline:0;z-index:100;height:var(--nav-h);
   display:flex;align-items:center;transition:background .35s,box-shadow .35s,border-color .35s;
   border-bottom:1px solid transparent}
-.nav.scrolled{background:color-mix(in srgb,var(--bg) 78%,transparent);
+.nav.scrolled,.nav.menu-open{background:color-mix(in srgb,var(--bg) 78%,transparent);
   backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
   border-bottom-color:var(--stroke);box-shadow:0 4px 24px rgba(0,0,0,.18)}
 .nav-inner{display:flex;align-items:center;gap:1.5rem;width:min(var(--container),100% - 2.5rem);margin-inline:auto}
@@ -206,7 +207,7 @@ li:hover>.mega,li:focus-within>.mega,.mega.open{opacity:1;visibility:visible;tra
 .lang-btn:hover{color:var(--text);border-color:var(--accent)}
 .burger{display:none}
 /* Mobile menu */
-.mobile-menu{position:fixed;inset:0;z-index:150;background:color-mix(in srgb,var(--bg) 96%,transparent);
+.mobile-menu{position:fixed;inset:0;z-index:95;background:color-mix(in srgb,var(--bg) 96%,transparent);
   backdrop-filter:blur(20px);padding:5.5rem 1.5rem 2rem;display:flex;flex-direction:column;gap:.3rem;
   opacity:0;visibility:hidden;transition:opacity .3s var(--ease),visibility .3s;overflow-y:auto}
 .mobile-menu.open{opacity:1;visibility:visible}
@@ -735,7 +736,7 @@ footer{border-top:1px solid var(--stroke);background:var(--bg-2);padding:4rem 0 
   .timeline{grid-template-columns:repeat(4,1fr);row-gap:2.2rem}
   .timeline::before{display:none}
   .bento-card,.bento-card:nth-child(1),.bento-card:nth-child(2),.bento-card:nth-child(7){grid-column:span 3}
-  .nav-inner{gap:.9rem}
+  .nav-inner{gap:.9rem;justify-content:space-between}
 }
 @media (max-width:920px){
   :root{--nav-h:64px}
@@ -756,13 +757,16 @@ footer{border-top:1px solid var(--stroke);background:var(--bg-2);padding:4rem 0 
   .hero-ctas{justify-content:center;margin-top:1.6rem}
   .hero-tags{justify-content:center;margin-top:1.7rem}
   .scroll-hint{display:none}
-  .nav-inner{width:min(var(--container),100% - 1.3rem);gap:.75rem}
-  .brand{min-width:0;gap:.55rem;font-size:1.02rem}
-  .brand span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .nav-inner{width:min(var(--container),100% - 1.3rem);gap:.75rem;justify-content:space-between}
+  .brand{min-width:0;gap:.55rem;font-size:1.02rem;flex:0 1 auto}
+  .brand span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.1}
   .brand .logo-mark{width:34px;height:34px}
-  .nav-cta{gap:.45rem}
-  .icon-btn{width:38px;height:38px;border-radius:11px}
-  .lang-btn{height:38px;padding:0 .75rem}
+  .nav-cta{flex:0 0 auto;gap:.35rem;padding:.22rem;border:1px solid var(--stroke);border-radius:15px;
+    background:color-mix(in srgb,var(--surface) 72%,transparent)}
+  .nav-cta .icon-btn,.nav-cta .lang-btn{border-color:transparent;background:transparent}
+  .nav-cta .icon-btn:hover,.nav-cta .lang-btn:hover{background:var(--surface-2);border-color:transparent}
+  .icon-btn{width:40px;height:40px;border-radius:12px}
+  .lang-btn{height:40px;min-width:46px;padding:0 .72rem}
   .mobile-menu{padding-top:calc(var(--nav-h) + env(safe-area-inset-top) + 1.2rem);
     padding-bottom:calc(2rem + env(safe-area-inset-bottom))}
 }
@@ -775,8 +779,8 @@ footer{border-top:1px solid var(--stroke);background:var(--bg-2);padding:4rem 0 
   .brand small{display:none}
   .brand{font-size:.96rem}
   .brand .logo-mark{width:32px;height:32px}
-  .icon-btn{width:37px;height:37px}
-  .lang-btn{height:37px;padding:0 .62rem;font-size:.76rem}
+  .icon-btn{width:38px;height:38px}
+  .lang-btn{height:38px;min-width:44px;padding:0 .62rem;font-size:.76rem}
   .hero{padding-top:calc(var(--nav-h) + .8rem)}
   .hero-visual{height:clamp(220px,32svh,320px);margin-top:.9rem}
   .hero-text .lead{font-size:.96rem;line-height:1.75}
@@ -792,13 +796,14 @@ footer{border-top:1px solid var(--stroke);background:var(--bg-2);padding:4rem 0 
   .form-grid,.calc-2col{grid-template-columns:1fr}
   .ind-feats{grid-template-columns:1fr}
   .footer-grid{grid-template-columns:1fr}
+  footer{padding-bottom:calc(2rem + 72px + env(safe-area-inset-bottom))}
   .agents-net{aspect-ratio:10/12}
   .agent-orb{width:52px;height:52px}
   .agent-node{min-width:72px}
   .agent-node span{font-size:.68rem}
   .core-orb{width:88px;height:88px}
   .chat-panel{inset-inline:.6rem;bottom:calc(.6rem + 66px + env(safe-area-inset-bottom));width:auto;
-    height:min(560px,calc(100dvh - 6.5rem))}
+    height:min(560px,calc(100dvh - var(--nav-h) - 6.2rem - env(safe-area-inset-bottom)))}
   .chat-fab{width:54px;height:54px;bottom:calc(.8rem + env(safe-area-inset-bottom));inset-inline-end:.8rem}
   .phone-screen{height:min(520px,72dvh)}
   .flow-stage{padding:1.1rem}
@@ -815,9 +820,9 @@ footer{border-top:1px solid var(--stroke);background:var(--bg-2);padding:4rem 0 
   .nav-inner{width:min(var(--container),100% - .9rem);gap:.5rem}
   .brand{font-size:.88rem;gap:.45rem}
   .brand .logo-mark{width:30px;height:30px}
-  .nav-cta{gap:.3rem}
-  .icon-btn{width:35px;height:35px;border-radius:10px}
-  .lang-btn{height:35px;padding:0 .5rem;font-size:.72rem}
+  .nav-cta{gap:.25rem;padding:.18rem;border-radius:13px}
+  .icon-btn{width:36px;height:36px;border-radius:10px}
+  .lang-btn{height:36px;min-width:40px;padding:0 .5rem;font-size:.72rem}
   .hero-tags .hero-tag:nth-child(n+5){display:none}
 }
 @media (min-width:921px) and (max-width:1180px){
@@ -898,7 +903,7 @@ footer{border-top:1px solid var(--stroke);background:var(--bg-2);padding:4rem 0 
   </div>
   <div class="hero-content">
     <div class="hero-text">
-      <span class="eyebrow" data-i18n="hero.eyebrow">ASAB SOFT AI · الجيل القادم 2026–2027</span>
+      <span class="eyebrow" data-i18n="hero.eyebrow">ASAB SOFT AI · الجيل القادم <bdi dir="ltr">2026–2027</bdi></span>
       <h1><span data-i18n="hero.titleA">ذكاء اصطناعي يصنع</span> <span class="grad-text" data-i18n="hero.titleB">مستقبل أعمالك</span></h1>
       <p class="lead" data-i18n="hero.lead">نحوّل أعمالك إلى منظومة ذكية متكاملة، من خلال وكلاء الذكاء الاصطناعي، وأتمتة العمليات، وتحليل البيانات، والحلول التقنية المصممة خصيصًا لاحتياجات مؤسستك.</p>
       <div class="hero-ctas">
@@ -1327,7 +1332,7 @@ ar: {
   "nav.home":"الرئيسية","nav.services":"خدمات الذكاء الاصطناعي","nav.agents":"الوكلاء الأذكياء",
   "nav.automation":"الأتمتة","nav.industrial":"الحلول الصناعية","nav.pricing":"الباقات والأسعار",
   "nav.process":"آلية العمل","nav.contact":"تواصل معنا","nav.book":"احجز استشارة",
-  "hero.eyebrow":"ASAB SOFT AI · الجيل القادم 2026–2027",
+  "hero.eyebrow":"ASAB SOFT AI · الجيل القادم \u20662026–2027\u2069",
   "hero.titleA":"ذكاء اصطناعي يصنع","hero.titleB":"مستقبل أعمالك",
   "hero.lead":"نحوّل أعمالك إلى منظومة ذكية متكاملة، من خلال وكلاء الذكاء الاصطناعي، وأتمتة العمليات، وتحليل البيانات، والحلول التقنية المصممة خصيصًا لاحتياجات مؤسستك.",
   "hero.cta1":"اكتشف حلول الذكاء الاصطناعي","hero.cta2":"احجز استشارتك","hero.cta3":"جرّب المساعد الذكي","hero.scroll":"مرر للأسفل",
@@ -2105,8 +2110,15 @@ document.addEventListener("click",e=>{ if(!e.target.closest(".mega")&&!e.target.
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ megaMenu.classList.remove("open"); closeMobile(); closeModal($("#agentModal")); closeModal($("#legalModal")); }});
 /* Mobile menu */
 const mobileMenu=$("#mobileMenu"), burger=$("#burger");
-function closeMobile(){ mobileMenu.classList.remove("open"); burger.setAttribute("aria-expanded","false"); }
-burger.addEventListener("click",()=>{ const open=mobileMenu.classList.toggle("open"); burger.setAttribute("aria-expanded",open); });
+function setMobile(open){
+  mobileMenu.classList.toggle("open",open);
+  nav.classList.toggle("menu-open",open);
+  burger.setAttribute("aria-expanded",open);
+  burger.setAttribute("aria-label",open?"Close menu":"Menu");
+  document.body.style.overflow=open?"hidden":"";
+}
+function closeMobile(){ setMobile(false); }
+burger.addEventListener("click",()=>setMobile(!mobileMenu.classList.contains("open")));
 mobileMenu.addEventListener("click",e=>{ if(e.target.closest("a")) closeMobile(); });
 /* Smooth anchor offset for fixed nav */
 $$('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{
